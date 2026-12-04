@@ -124,6 +124,22 @@ body{background:radial-gradient(ellipse at 82% 0%,#12264a 0,transparent 34%),rad
 @keyframes orbit-breathe{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes sparkle{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
 @media(prefers-reduced-motion:reduce){.animated-brandmark,.logo-globe,.logo-orbit,.logo-spark{animation:none!important}}
+
+/* WORLD TV 2.9.2 · Galaxy artwork animation */
+@keyframes planet-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.025)}}
+@keyframes planet-glow{0%,100%{filter:drop-shadow(0 0 12px #4bd7ff66)}50%{filter:drop-shadow(0 0 22px #4bd7ffbb)}}
+@keyframes orbit-spin-one{from{transform:rotate(-22deg)}to{transform:rotate(338deg)}}
+@keyframes orbit-spin-two{from{transform:rotate(28deg)}to{transform:rotate(-332deg)}}
+@keyframes screen-float{0%,100%{transform:perspective(500px) rotateY(-8deg) translateY(0)}50%{transform:perspective(500px) rotateY(-8deg) translateY(-6px)}}
+@keyframes screen-shimmer{0%,100%{opacity:.45}50%{opacity:1}}
+.hero-visual .planet{animation:planet-float 6s ease-in-out infinite;will-change:transform}
+.hero-visual .planet span{animation:planet-glow 4.5s ease-in-out infinite}
+.hero-visual .orbit-one{animation:orbit-spin-one 28s linear infinite}
+.hero-visual .orbit-two{animation:orbit-spin-two 36s linear infinite}
+.hero-visual .hero-screen{animation:screen-float 5s ease-in-out infinite;will-change:transform}
+.hero-visual .screen-glow{animation:screen-shimmer 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.hero-visual .planet,.hero-visual .planet span,.hero-visual .orbit-one,.hero-visual .orbit-two,.hero-visual .hero-screen,.hero-visual .screen-glow{animation:none!important}}
+
 @media(max-width:850px){.brand{padding-bottom:10px}.animated-brandmark{width:42px;height:42px;flex-basis:42px}.logo-globe{width:33px;height:33px}}
 
 </style>
