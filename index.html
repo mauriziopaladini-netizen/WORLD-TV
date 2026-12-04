@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WORLD TV 2.6 — Live, Cinema & Serie</title>
+<title>WORLD TV 2.8 — Il mondo a portata di play</title>
 <meta name="theme-color" content="#090d18">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +86,28 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
 @media(max-width:850px){.series-services{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .legal-footer{margin:34px 0 8px;padding:17px 4px;border-top:1px solid var(--line);color:#8292aa;font-size:11px;line-height:1.7}.legal-footer a{color:#9dbbff;text-decoration:none;margin-left:5px}.legal-footer a:hover{text-decoration:underline}
+
+/* WORLD TV 2.8 · GALAXY GOLD visual refresh */
+:root{--bg:#050811;--panel:#0d1625;--panel2:#14243a;--line:#20334c;--blue:#36cfff;--cyan:#31e5e8;--pink:#b34cff;--gold:#e7b64f}
+body{background:radial-gradient(ellipse at 82% 0%,#12264a 0,transparent 34%),radial-gradient(ellipse at 8% 35%,#10152c 0,transparent 35%),#050811}
+.app{grid-template-columns:238px 1fr}
+.sidebar{background:linear-gradient(180deg,#080e1a 0%,#0b1422 100%);border-right:1px solid #20354d;box-shadow:8px 0 35px #0005}
+.brand{padding:3px 8px 30px}.brandmark{border-radius:50%;background:radial-gradient(circle at 35% 30%,#66f3ff,#1263b5 58%,#5426a6);box-shadow:0 0 24px #22bce777;border:1px solid #72eaff66}
+.brand strong{font-size:21px;letter-spacing:1px}.brand strong:after{content:"";display:block;width:70%;height:2px;margin-top:5px;background:linear-gradient(90deg,#2bdcff,#a64dff,transparent)}
+.navitem{border:1px solid transparent;transition:.2s}.navitem:hover,.navitem.active{background:linear-gradient(90deg,#10304a,#17233a);border-color:#23516b;box-shadow:inset 3px 0 #32dfff,0 4px 18px #00bfff12}
+.main{padding-top:23px}
+.topbar{margin-bottom:18px}.crumb{letter-spacing:.3px}.status{background:#0b1524;border-color:#1d344c}
+.galaxy-hero{min-height:390px;padding:38px 38px 48px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;background:radial-gradient(ellipse at 72% 45%,#123b65 0,transparent 37%),linear-gradient(110deg,#08101e 0%,#0b1830 52%,#15102c 100%);border:1px solid #285174;box-shadow:0 20px 55px #0008,inset 0 0 55px #1c8cc51a}
+.galaxy-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#24caff0c 55%,#a64cff12 82%,transparent);pointer-events:none}
+.galaxy-hero:after{width:410px;height:410px;right:24%;top:-260px;border-color:#65dfff22;box-shadow:0 0 0 42px #ffffff08,0 0 0 90px #ffffff05,0 0 75px #168cff22}
+.hero-copy{position:relative;z-index:2}.galaxy-hero .eyebrow{color:#7eeaff;letter-spacing:2.2px}.galaxy-hero h1{font-size:clamp(34px,4vw,55px);line-height:1.04;letter-spacing:-1.8px;margin:17px 0 13px}.galaxy-hero h1 span{background:linear-gradient(90deg,#fff 5%,#70eaff 48%,#c68cff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}.galaxy-hero p{font-size:14px;color:#c0d0e4;max-width:470px}.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.hero-tags span{font-size:9px;font-weight:800;letter-spacing:1px;color:#c9e8f7;border:1px solid #31546c;background:#071827b8;border-radius:20px;padding:8px 10px}.galaxy-hero .btn{border-radius:30px;padding:12px 19px}.galaxy-hero .btn.primary{background:linear-gradient(100deg,#13bde8,#557dff 58%,#a64bdf);color:white;box-shadow:0 0 24px #238cff55}
+.hero-visual{height:285px;position:relative;display:grid;place-items:center;isolation:isolate}.planet{position:absolute;width:235px;height:235px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#4bb7f7 0%,#164e8e 43%,#07142f 72%);box-shadow:inset -28px -22px 40px #020817,0 0 35px #168fff88,0 0 90px #168fff44;border:1px solid #73dfff88;overflow:hidden}.planet:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(165deg,transparent 0 14px,#8ee8ff12 15px 16px),radial-gradient(ellipse at 28% 35%,#79d5a522,transparent 36%)}.planet span{font-size:150px;filter:drop-shadow(0 0 14px #4bd7ff88);z-index:1}.orbit{position:absolute;border:1px solid #49d9ff99;border-radius:50%;width:315px;height:100px;transform:rotate(-22deg);z-index:1;box-shadow:0 0 12px #17bfff33}.orbit-two{width:345px;height:125px;transform:rotate(28deg);border-color:#b35bff77}
+.hero-screen{position:absolute;right:0;bottom:2px;width:62%;height:150px;border:5px solid #172b43;border-bottom:9px solid #263b52;border-radius:10px;background:radial-gradient(circle at 70% 20%,#2b1d59,#06172c 65%);box-shadow:0 12px 28px #000b,0 0 24px #14cfff44;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:perspective(500px) rotateY(-8deg)}.hero-screen:after{content:"";position:absolute;bottom:-22px;width:35%;height:13px;background:linear-gradient(#647b94,#172b43);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}.screen-glow{position:absolute;inset:0;background:linear-gradient(130deg,#17d8ff18,#9d42ff22);}.screen-logo{font:700 clamp(19px,2.4vw,32px) 'Space Grotesk';letter-spacing:-1px;text-shadow:0 0 18px #37caff88}.screen-logo b{color:#35d8ff}.screen-caption{font-size:7px;letter-spacing:2px;color:#9eb8d4;margin-top:7px}.hero-bottomline{position:absolute;bottom:15px;left:38px;display:flex;align-items:center;gap:12px;color:#7e9ab5;font-size:8px;letter-spacing:2px;font-weight:800}.hero-bottomline i{width:4px;height:4px;border-radius:50%;background:#48dfff;box-shadow:0 0 8px #48dfff}
+.stat,.channel,.movie-card{background:linear-gradient(145deg,#101d30,#0a1422);border-color:#203751}.stat{box-shadow:0 8px 22px #0003}.stat strong{color:#eaf7ff}.sectionhead h2{letter-spacing:.2px}.channel:hover,.movie-card:hover{border-color:#39cfff;box-shadow:0 12px 30px #009dff1c}
+.legal-footer{border-color:#1c3048}
+@media(max-width:950px){.galaxy-hero{grid-template-columns:1fr;min-height:0;padding:27px 25px 48px}.hero-visual{height:240px;margin-top:5px}.hero-bottomline{left:25px}.planet{width:190px;height:190px}.planet span{font-size:120px}.hero-screen{width:58%;height:125px}}
+@media(max-width:600px){.app{grid-template-columns:1fr}.galaxy-hero{padding:23px 18px 48px}.galaxy-hero h1{font-size:37px}.hero-visual{height:205px}.planet{width:160px;height:160px}.planet span{font-size:100px}.orbit{width:230px;height:75px}.orbit-two{width:255px;height:95px}.hero-screen{width:62%;height:105px;right:-3px}.screen-caption{font-size:5px}.hero-bottomline{left:18px;gap:7px;font-size:7px}.hero-tags span{font-size:8px}.brand{padding-bottom:10px}}
+
 </style>
 </head>
 <body>
@@ -107,10 +129,16 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
 </aside>
 <main class="main">
  <div class="topbar"><div class="crumb">Home / <b id="crumb">Tutti i canali</b></div><div class="topright"><div class="status"><i class="dot"></i><span id="status">Connessione alla playlist</span></div></div></div>
- <section class="hero">
-  <div class="eyebrow">IL MONDO IN DIRETTA</div><h1>Un pianeta. Migliaia di canali.</h1>
-  <p>Esplora la televisione internazionale attraverso nazioni, generi e lingue. Cerca un'emittente e apri il suo streaming con un solo clic.</p>
-  <div class="heroactions"><button class="btn primary" id="explore">Esplora i canali&nbsp; →</button><button class="btn" id="reload">↻ Aggiorna playlist</button></div>
+ <section class="hero galaxy-hero">
+  <div class="hero-copy">
+   <div class="eyebrow">✦ IL TUO PORTALE DI INTRATTENIMENTO GLOBALE</div>
+   <h1>Il mondo,<br><span>a portata di play.</span></h1>
+   <p>Una finestra sulla televisione internazionale. Scopri canali live, cinema e serie da ogni angolo del pianeta.</p>
+   <div class="hero-tags"><span>▣ TV LIVE</span><span>🎬 CINEMA</span><span>▤ SERIE TV</span><span>◎ INTERNAZIONALI</span></div>
+   <div class="heroactions"><button class="btn primary" id="explore">▶&nbsp; Entra nel mondo TV</button><button class="btn" id="reload">↻ Aggiorna playlist</button></div>
+  </div>
+  <div class="hero-visual" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="planet"><span>🌍</span></div><div class="hero-screen"><div class="screen-glow"></div><div class="screen-logo">WORLD <b>TV</b></div><div class="screen-caption">YOUR WORLD. YOUR ENTERTAINMENT.</div></div><div class="hero-stars"></div></div>
+  <div class="hero-bottomline"><span>UN SOLO PORTALE</span><i></i><span>INFINITE STORIE</span><i></i><span>DA TUTTO IL MONDO</span></div>
  </section>
  <section class="stats">
   <div class="stat"><span>Canali caricati</span><strong id="total">—</strong><em>da playlist M3U</em></div>
