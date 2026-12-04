@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WORLD TV 2.6 — Live, Cinema & Serie</title>
+<meta name="theme-color" content="#090d18">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#172235;--line:#25334a;--muted:#91a0b8;--text:#f4f7fc;--blue:#6c8cff;--cyan:#4dd7df;--pink:#d47bff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1d2c53 0,transparent 38%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+.sidebar{background:#0d1422;border-right:1px solid var(--line);padding:26px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:0 9px 28px}.brandmark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-size:20px;box-shadow:0 8px 24px #587cff55}.brand strong{font:700 19px 'Space Grotesk';letter-spacing:.4px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}
+.navlabel{font-size:10px;color:#71819d;letter-spacing:1.7px;font-weight:800;padding:13px 10px 8px}.navitem{width:100%;border:0;background:transparent;color:#aab7ca;padding:11px 12px;border-radius:11px;text-align:left;display:flex;align-items:center;gap:12px;margin:3px 0;font-weight:600}.navitem:hover,.navitem.active{background:#1b2940;color:white}.navitem.active{box-shadow:inset 3px 0 var(--cyan)}.navitem .ico{width:20px;text-align:center;font-size:16px}.sidefoot{position:absolute;bottom:22px;left:22px;right:22px;color:#71819d;font-size:11px;line-height:1.6}
+.main{min-width:0;padding:27px clamp(18px,3vw,44px) 50px;max-width:1700px;width:100%;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:#fff}.topright{display:flex;align-items:center;gap:10px}.status{border:1px solid var(--line);border-radius:30px;padding:8px 12px;font-size:11px;color:#b8c5d8;background:#111a2a}.dot{display:inline-block;width:7px;height:7px;background:#48d6a0;border-radius:50%;margin-right:7px;box-shadow:0 0 9px #48d6a0}
+.hero{border:1px solid #34466b;border-radius:22px;padding:28px 30px;background:linear-gradient(112deg,#172746 0%,#17223a 55%,#29224a 100%);position:relative;overflow:hidden;margin-bottom:25px}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff12;border-radius:50%;right:5%;top:-180px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}.eyebrow{font-size:10px;letter-spacing:2px;color:#9eb8ff;font-weight:800}.hero h1{font:700 clamp(25px,3vw,38px) 'Space Grotesk';margin:10px 0 8px;max-width:600px}.hero p{color:#b4c2db;max-width:600px;font-size:13px;line-height:1.6;margin:0}.heroactions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.btn{border:1px solid #ffffff22;background:#ffffff12;color:white;padding:10px 15px;border-radius:10px;font-weight:700;font-size:12px}.btn.primary{background:linear-gradient(120deg,#718dff,#4cbed5);border:0;color:#08101d}.btn:hover{filter:brightness(1.12)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:25px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 17px}.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;font:700 24px 'Space Grotesk';margin-top:5px}.stat em{font-style:normal;color:var(--cyan);font-size:10px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:24px 0 13px}.sectionhead h2{font:600 19px 'Space Grotesk';margin:0}.sectionhead p{font-size:11px;color:var(--muted);margin:5px 0 0}.filters{display:grid;grid-template-columns:1.5fr repeat(3,minmax(130px,1fr));gap:10px;margin-bottom:15px}.field{background:#111a2a;border:1px solid var(--line);border-radius:11px;padding:0 12px;display:flex;align-items:center;gap:8px;min-width:0}.field input,.field select{background:transparent;border:0;outline:0;color:#fff;width:100%;padding:12px 0;font-size:12px;min-width:0}.field select option{background:#111a2a;color:#fff}
+.chips{display:flex;gap:7px;overflow:auto;padding:2px 0 13px}.chip{white-space:nowrap;border:1px solid var(--line);background:#111a2a;color:#aebbd0;padding:8px 12px;border-radius:30px;font-size:11px}.chip.active{background:#293a62;border-color:#637fe0;color:white}
+.resultsline{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:4px 0 13px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px}.channel{background:linear-gradient(145deg,#151f31,#101827);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s;min-width:0}.channel:hover{transform:translateY(-3px);border-color:#617bce;box-shadow:0 12px 28px #0005}.logoarea{height:112px;background:radial-gradient(circle at 50% 30%,#273858,#121c2d 70%);display:grid;place-items:center;position:relative}.logoarea img{max-width:68%;max-height:68%;object-fit:contain}.logoarea .fallback{font:700 25px 'Space Grotesk';color:#8da6e8}.livepill{position:absolute;top:9px;left:9px;background:#d83c5b;color:white;border-radius:5px;padding:4px 6px;font-size:8px;letter-spacing:1px;font-weight:800}.fav{position:absolute;right:8px;top:7px;background:#0a1220bb;border:1px solid #ffffff20;color:white;border-radius:8px;width:29px;height:29px}.channelbody{padding:12px}.channelname{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tag{background:#202d43;color:#aebbd0;padding:4px 7px;border-radius:5px;font-size:9px}.watch{margin-top:12px;width:100%;background:#293c66;border:0;color:#fff;border-radius:8px;padding:9px;font-size:11px;font-weight:700}.watch:hover{background:#3a5790}
+.empty{grid-column:1/-1;text-align:center;padding:45px 15px;color:var(--muted);border:1px dashed var(--line);border-radius:15px}.loading{padding:45px;text-align:center;color:#b8c6dc}.spinner{width:25px;height:25px;border:3px solid #34425c;border-top-color:var(--cyan);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 12px}@keyframes spin{to{transform:rotate(360deg)}}
+.modal{display:none;position:fixed;inset:0;background:#030711eF;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.playerbox{width:min(900px,100%);background:#111a2a;border:1px solid #354766;border-radius:18px;overflow:hidden;box-shadow:0 25px 90px #000b}.playerhead{display:flex;align-items:center;justify-content:space-between;padding:13px 17px}.playerhead strong{font:600 16px 'Space Grotesk'}.close{background:#26334a;color:white;border:0;border-radius:8px;padding:8px 11px}.videoarea{background:#000;aspect-ratio:16/9;display:grid;place-items:center}.videoarea video{width:100%;height:100%;max-height:70vh}.playernote{padding:12px 17px;color:var(--muted);font-size:11px;line-height:1.5}.playernote a{color:#8db3ff}
+ .hierarchy{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border:1px solid var(--line);background:#101827;border-radius:10px;padding:10px 13px;margin:0 0 14px;font-size:11px;color:#aab8cf}.hierarchy span{font-size:9px;letter-spacing:1.3px;color:#7286a8;font-weight:800;margin-right:5px}.hierarchy b{font-weight:600;color:#e5edfc}.hierarchy i{font-style:normal;color:#667995}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:13px 15px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 5px 10px}.sidebar nav{display:flex;gap:5px;overflow:auto}.navlabel,.sidefoot{display:none}.navitem{width:auto;white-space:nowrap;margin:0;padding:9px 12px}.main{padding-top:18px}.filters{grid-template-columns:1fr 1fr}.filters .field:first-child{grid-column:1/-1}}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.hero{padding:22px 19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.logoarea{height:90px}.channelbody{padding:10px}.channelname{font-size:12px}.filters{grid-template-columns:1fr 1fr}.status{display:none}.sectionhead{align-items:start;flex-direction:column}}
+
+.cinema-hero{border:1px solid #513d68;border-radius:20px;padding:24px;background:linear-gradient(115deg,#251b3d,#17243c 65%,#253b50);margin:8px 0 20px}
+.cinema-hero .eyebrow{color:#e0b7ff}.cinema-hero h2{font:700 clamp(24px,3vw,34px) 'Space Grotesk';margin:8px 0}.cinema-hero p{color:#bdc9dc;font-size:12px;line-height:1.6;max-width:760px;margin:0}
+.cinema-tools{display:grid;grid-template-columns:2fr repeat(4,minmax(120px,1fr));gap:10px;margin:15px 0}
+.cinema-tools .field{min-height:43px}.cinema-tools .field input,.cinema-tools .field select{color:#fff}
+.cinema-sources{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.source-pill{font-size:10px;color:#b8c6dc;border:1px solid var(--line);background:#111a2a;border-radius:20px;padding:7px 10px}
+.source-pill.ok{border-color:#286b61;color:#8ce0c7}.source-pill.bad{border-color:#7a4050;color:#ffabb9}
+.movie-card{background:linear-gradient(145deg,#151f31,#101827);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;transition:.2s}
+.movie-card:hover{transform:translateY(-3px);border-color:#a47bd5;box-shadow:0 12px 28px #0005}
+.poster{height:220px;background:radial-gradient(circle at 50% 30%,#3b3151,#121c2d 72%);position:relative;display:grid;place-items:center;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover}.poster-fallback{font:700 34px 'Space Grotesk';color:#b69bdc}
+.movie-info{padding:11px}.movie-title{font-size:12px;font-weight:800;line-height:1.4;min-height:34px}.movie-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.movie-meta .tag{font-size:9px}
+.movie-play{margin-top:11px;width:100%;background:linear-gradient(110deg,#8c6bd0,#4d9fbd);border:0;color:white;border-radius:8px;padding:9px;font-size:11px;font-weight:800}
+.cinema-empty{grid-column:1/-1;text-align:center;padding:35px 18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);line-height:1.7}
+#cinemaSection[hidden]{display:none}
+@media(max-width:850px){.cinema-tools{grid-template-columns:1fr 1fr}.cinema-tools .field:first-child{grid-column:1/-1}}
+@media(max-width:520px){.poster{height:165px}.cinema-tools{grid-template-columns:1fr 1fr}}
+
+
+.movie-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.movie-details-btn,.movie-play{margin-top:0;width:100%;border-radius:8px;padding:9px;font-size:10px;font-weight:800;cursor:pointer}
+.movie-details-btn{background:#202b40;border:1px solid #3b4962;color:#dce7f7}
+.movie-play{background:linear-gradient(110deg,#8c6bd0,#4d9fbd);border:0;color:white}
+.movie-detail-overlay{position:fixed;inset:0;z-index:120;background:#050914eF;display:none;align-items:center;justify-content:center;padding:18px}
+.movie-detail-overlay.open{display:flex}
+.movie-detail-box{width:min(780px,100%);max-height:92vh;overflow:auto;background:#111b2c;border:1px solid #46536c;border-radius:18px;box-shadow:0 24px 80px #000b}
+.movie-detail-top{display:grid;grid-template-columns:220px 1fr;gap:20px;padding:22px}
+.movie-detail-poster{width:100%;height:300px;object-fit:cover;border-radius:12px;background:linear-gradient(145deg,#44375d,#17243b);display:grid;place-items:center}
+.movie-detail-poster img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.movie-detail-copy h2{font:700 25px 'Space Grotesk';margin:8px 0 12px;color:#fff}
+.movie-detail-copy p{color:#bdc9dc;font-size:12px;line-height:1.7}
+.detail-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.detail-tags span{font-size:10px;background:#202d42;border:1px solid #394963;border-radius:20px;padding:6px 9px;color:#d5e0ef}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.detail-actions button{border:0;border-radius:9px;padding:11px 14px;font-weight:800;cursor:pointer}
+.detail-watch{background:linear-gradient(110deg,#8c6bd0,#4d9fbd);color:white}
+.detail-fav{background:#26334a;color:#e8edfa;border:1px solid #485773!important}
+.movie-detail-foot{padding:0 22px 20px;color:#8392aa;font-size:10px}
+@media(max-width:600px){.movie-detail-top{grid-template-columns:1fr;gap:13px;padding:15px}.movie-detail-poster{height:210px;max-width:180px}.movie-detail-copy h2{font-size:20px}}
+
+
+/* WORLD TV 2.5 · Cinema a scaffali */
+.cinema-feature{display:grid;grid-template-columns:1.35fr .65fr;min-height:220px;border:1px solid #55436f;border-radius:20px;overflow:hidden;margin:12px 0 24px;background:linear-gradient(110deg,#241a3b,#192b47 65%,#263d55)}
+.feature-copy{padding:25px 28px;position:relative;z-index:1}.feature-copy h2{font:700 clamp(24px,3vw,36px) 'Space Grotesk';margin:9px 0}.feature-copy p{color:#c0cce0;font-size:12px;line-height:1.6;max-width:560px}.feature-art{display:grid;place-items:center;font-size:100px;background:radial-gradient(circle at 50% 45%,#b28ad455,transparent 65%);min-height:220px}.movie-shelf{margin:22px 0 28px}.movie-shelf-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:11px}.movie-shelf-head h3{font:600 17px 'Space Grotesk';margin:0}.movie-shelf-head span{font-size:10px;color:var(--muted)}.movie-row{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 13px;scroll-snap-type:x mandatory}.movie-row .movie-card{flex:0 0 178px;scroll-snap-align:start}.movie-row .poster{height:225px}.movie-row::-webkit-scrollbar{height:7px}.movie-row::-webkit-scrollbar-thumb{background:#394968;border-radius:9px}
+@media(max-width:600px){.cinema-feature{grid-template-columns:1fr;min-height:0}.feature-copy{padding:20px}.feature-art{display:none}.movie-row .movie-card{flex-basis:145px}.movie-row .poster{height:180px}}
+
+
+/* WORLD TV 2.6 · WORLD SERIES */
+.series-hero{padding:22px;border:1px solid #394b67;border-radius:18px;background:linear-gradient(115deg,#182b43,#20213b 65%,#39264a);margin:12px 0 20px}
+.series-hero h2{font:700 clamp(23px,3vw,34px) 'Space Grotesk';margin:8px 0}.series-hero p{color:#c0cce0;font-size:12px;line-height:1.65;max-width:760px}
+.series-services{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:12px 0 20px}
+.series-service{display:block;text-decoration:none;color:#edf3ff;background:#172338;border:1px solid #34445e;border-radius:12px;padding:12px;font-size:11px;font-weight:800;transition:.2s}
+.series-service:hover{border-color:#9c80d2;transform:translateY(-2px)}.series-service small{display:block;color:#9eacc2;font-weight:500;margin-top:5px;line-height:1.4}
+.series-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px;margin:15px 0 28px}
+.series-note{font-size:11px;color:#91a1b9;line-height:1.6;margin:8px 0 16px}
+@media(max-width:850px){.series-services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">▶</div><div><strong>WORLD TV</strong><small>INTERNATIONAL LIVE</small></div></div>
+ <div class="navlabel">ESPLORA</div>
+ <nav>
+  <button class="navitem active" data-view="all"><span class="ico">▦</span>Tutti i canali</button>
+  <button class="navitem" data-view="country"><span class="ico">🌍</span>Nazioni</button>
+  <button class="navitem" data-view="genre"><span class="ico">▤</span>Generi</button>
+  <button class="navitem" data-view="language"><span class="ico">文</span>Lingue</button>
+  <button class="navitem" data-view="italy"><span class="ico">🇮🇹</span>Solo Italia</button>
+  <button class="navitem" data-view="favorites"><span class="ico">☆</span>Preferiti</button>
+  <button class="navitem" data-view="cinema"><span class="ico">🎬</span>World Cinema</button>
+  <button class="navitem" data-view="series"><span class="ico">📺</span>World Series</button>
+ </nav>
+ <div class="sidefoot">WORLD TV 2.6 · Webapp indipendente<br>La disponibilità dei flussi dipende dalle emittenti.</div>
+</aside>
+<main class="main">
+ <div class="topbar"><div class="crumb">Home / <b id="crumb">Tutti i canali</b></div><div class="topright"><div class="status"><i class="dot"></i><span id="status">Connessione alla playlist</span></div></div></div>
+ <section class="hero">
+  <div class="eyebrow">IL MONDO IN DIRETTA</div><h1>Un pianeta. Migliaia di canali.</h1>
+  <p>Esplora la televisione internazionale attraverso nazioni, generi e lingue. Cerca un'emittente e apri il suo streaming con un solo clic.</p>
+  <div class="heroactions"><button class="btn primary" id="explore">Esplora i canali&nbsp; →</button><button class="btn" id="reload">↻ Aggiorna playlist</button></div>
+ </section>
+ <section class="stats">
+  <div class="stat"><span>Canali caricati</span><strong id="total">—</strong><em>da playlist M3U</em></div>
+  <div class="stat"><span>Nazioni</span><strong id="countries">—</strong><em>paesi disponibili</em></div>
+  <div class="stat"><span>Generi</span><strong id="genres">—</strong><em>categorie automatiche</em></div>
+  <div class="stat"><span>Preferiti</span><strong id="favs">0</strong><em>salvati su questo dispositivo</em></div>
+ </section>
+ <div class="sectionhead"><div><h2 id="heading">Tutti i canali</h2><p id="subheading">La tua finestra sulla TV internazionale</p></div></div>
+ <div class="filters">
+  <label class="field">⌕ <input id="search" placeholder="Cerca canale, nazione..."></label>
+  <label class="field">🌐 <select id="continent"><option value="">Tutti i continenti</option></select></label>
+  <label class="field">🌍 <select id="country"><option value="">Tutte le nazioni</option></select></label>
+  <label class="field">▤ <select id="genre"><option value="">Tutti i generi</option></select></label>
+  <label class="field">文 <select id="language"><option value="">Tutte le lingue</option></select></label>
+ </div>
+ <div class="chips" id="quickchips"></div>
+ <div class="hierarchy" id="hierarchy"><span>GERARCHIA</span><b>Mondo</b><i>›</i><b id="hCountry">Tutte le nazioni</b><i>›</i><b id="hGenre">Tutti i generi</b><i>›</i><b id="hLanguage">Tutte le lingue</b></div>
+ <div class="resultsline"><span id="count">Caricamento…</span><span id="refreshInfo">Aggiornamento automatico ogni 6 ore</span></div>
+ <div class="grid" id="channels"><div class="loading"><div class="spinner"></div>Sto caricando la playlist internazionale…</div></div>
+
+ <section id="cinemaSection" hidden>
+  <div class="cinema-hero">
+   <div class="eyebrow">WORLD CINEMA · VIDEO ON DEMAND</div>
+   <h2>Il grande cinema, da riscoprire.</h2>
+   <p>Un catalogo separato dalla TV in diretta, composto da film raggiungibili tramite playlist pubbliche M3U. I video restano ospitati dai rispettivi servizi: WORLD TV organizza i titoli e apre i flussi originali.</p>
+   <div class="heroactions"><button class="btn primary" id="reloadMovies">↻ Aggiorna cataloghi</button><span class="source-pill" id="movieStatus">Cataloghi non ancora caricati</span></div>
+  </div>
+  <div class="cinema-feature" id="cinemaFeature"><div class="feature-copy"><span class="eyebrow">IN EVIDENZA · CATALOGO</span><h2 id="featureTitle">Scopri il catalogo</h2><p id="featureMeta">Film gratuiti da fonti aperte e cataloghi pubblici.</p><button class="btn primary" id="featureWatch">▶ Guarda</button></div><div class="feature-art" id="featureArt">🎬</div></div>
+  <div class="sectionhead"><div><h2>Catalogo film</h2><p>Ora con scaffali per genere e ordinamento per anno</p></div></div>
+  <div class="cinema-tools">
+   <label class="field">⌕ <input id="movieSearch" placeholder="Cerca un film o un regista..."></label>
+   <label class="field">▤ <select id="movieGenre"><option value="">Tutti i generi</option></select></label>
+   <label class="field">文 <select id="movieLanguage"><option value="">Tutte le lingue</option></select></label>
+   <label class="field">📅 <select id="movieYear"><option value="">Tutti gli anni</option></select></label>
+   <label class="field">▣ <select id="movieCollection"><option value="">Tutte le raccolte</option><option value="feature">Film</option><option value="documentary">Documentari</option><option value="silent">Cinema muto</option></select></label>
+   <label class="field">↕ <select id="movieSort"><option value="recent">Anno più recente</option><option value="old">Anno più antico</option><option value="az">Titolo A–Z</option></select></label>
+   <label class="field">★ <select id="movieOnlyFav"><option value="">Tutti i titoli</option><option value="yes">Solo preferiti</option></select></label>
+  </div>
+  <div class="cinema-sources" id="movieSources"></div>
+  <div class="resultsline"><span id="movieCount">Caricamento cataloghi…</span><span>Film on demand · fonti esterne</span></div>
+  <div id="movieShelves"></div>
+  <div class="grid" id="moviesGrid" hidden><div class="loading"><div class="spinner"></div>Preparazione del catalogo cinema…</div></div>
+ </section>
+
+ <section id="seriesSection" hidden>
+  <div class="series-hero">
+   <div class="eyebrow">WORLD SERIES · VIDEO ON DEMAND</div>
+   <h2>Le serie da riscoprire.</h2>
+   <p>Un archivio separato dai film e dalla TV in diretta. Qui trovi serie e produzioni classiche provenienti da playlist che dichiarano contenuti di pubblico dominio o con licenze aperte. I collegamenti restano ospitati dalle fonti originali.</p>
+   <div class="heroactions"><button class="btn primary" id="reloadSeries">↻ Aggiorna catalogo serie</button><span class="source-pill" id="seriesStatus">Cataloghi non ancora caricati</span></div>
+  </div>
+  <div class="sectionhead"><div><h2>Film e serie recenti in Italia</h2><p>Apri i cataloghi ufficiali: disponibilità e titoli cambiano nel tempo</p></div></div>
+  <div class="series-services">
+   <a class="series-service" href="https://www.raiplay.it/" target="_blank" rel="noopener">RaiPlay<small>Film, serie e fiction gratuite</small></a>
+   <a class="series-service" href="https://mediasetinfinity.mediaset.it/" target="_blank" rel="noopener">Mediaset Infinity<small>Serie, programmi e contenuti on demand</small></a>
+   <a class="series-service" href="https://pluto.tv/it" target="_blank" rel="noopener">Pluto TV<small>Canali e contenuti gratuiti con pubblicità</small></a>
+   <a class="series-service" href="https://watch.plex.tv/it" target="_blank" rel="noopener">Plex<small>Film e serie gratuiti con pubblicità</small></a>
+   <a class="series-service" href="https://www.rakuten.tv/it" target="_blank" rel="noopener">Rakuten TV<small>Sezione gratuita, dove disponibile</small></a>
+  </div>
+  <p class="series-note">Questi servizi sono collegamenti esterni ufficiali, non playlist M3U né flussi incorporati. Per le uscite recenti non aggiungo sorgenti non autorizzate o liste che promettono contenuti premium gratuiti.</p>
+  <div class="sectionhead"><div><h2>Catalogo WORLD SERIES</h2><p>Serie classiche e contenuti aperti</p></div></div>
+  <div class="cinema-tools">
+   <label class="field">⌕ <input id="seriesSearch" placeholder="Cerca una serie..."></label>
+   <label class="field">文 <select id="seriesLanguage"><option value="">Tutte le lingue</option></select></label>
+   <label class="field">📅 <select id="seriesYear"><option value="">Tutti gli anni</option></select></label>
+   <label class="field">↕ <select id="seriesSort"><option value="recent">Anno più recente</option><option value="old">Anno più antico</option><option value="az">Titolo A–Z</option></select></label>
+   <label class="field">★ <select id="seriesOnlyFav"><option value="">Tutti i titoli</option><option value="yes">Solo preferiti</option></select></label>
+  </div>
+  <div class="cinema-sources" id="seriesSources"></div>
+  <div class="resultsline"><span id="seriesCount">Caricamento cataloghi…</span><span>Serie on demand · fonti esterne</span></div>
+  <div class="series-grid" id="seriesGrid"><div class="loading"><div class="spinner"></div>Caricamento delle serie…</div></div>
+ </section>
+
+</main>
+</div>
+
+<div class="movie-detail-overlay" id="movieDetail">
+ <div class="movie-detail-box">
+  <div class="playerhead"><strong>Dettagli contenuto</strong><button class="close" id="closeMovieDetail">✕ Chiudi</button></div>
+  <div class="movie-detail-top">
+   <div class="movie-detail-poster" id="detailPoster">🎬</div>
+   <div class="movie-detail-copy">
+    <div class="eyebrow" style="color:#c7a6f2">WORLD CINEMA</div>
+    <h2 id="detailTitle">Titolo</h2>
+    <div class="detail-tags" id="detailTags"></div>
+    <p id="detailDescription">Informazioni disponibili nella playlist originale.</p>
+    <div class="detail-actions">
+     <button class="detail-watch" id="detailWatch">▶ Guarda</button>
+     <button class="detail-fav" id="detailFav">☆ Aggiungi ai preferiti</button>
+    </div>
+   </div>
+  </div>
+  <div class="movie-detail-foot" id="detailSource"></div>
+ </div>
+</div>
+
+<div class="modal" id="modal"><div class="playerbox"><div class="playerhead"><strong id="playingTitle">In riproduzione</strong><div style="display:flex;gap:7px"><button class="close" id="pip" title="Mini-player">▣ Mini</button><button class="close" id="fullscreen" title="Schermo intero">⛶ Schermo intero</button><button class="close" id="close">✕ Chiudi</button></div></div><div class="videoarea"><video id="video" controls autoplay playsinline></video></div><div class="playernote" id="playerNote">Se il flusso non parte, potrebbe essere offline, geobloccato o non incorporabile. <a id="openStream" href="#" target="_blank" rel="noopener">Apri il flusso in una nuova scheda</a>. <button class="close" id="epg" style="float:right">▤ Guida TV / EPG</button></div></div></div>
+<script>
+const PLAYLIST='https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8';
+const countryNames={AL:'Albania',AD:'Andorra',AR:'Argentina',AM:'Armenia',AU:'Australia',AT:'Austria',AZ:'Azerbaigian',BY:'Bielorussia',BE:'Belgio',BO:'Bolivia',BA:'Bosnia ed Erzegovina',BR:'Brasile',BG:'Bulgaria',CA:'Canada',CL:'Cile',CN:'Cina',CO:'Colombia',CR:'Costa Rica',HR:'Croazia',CY:'Cipro',CZ:'Repubblica Ceca',DK:'Danimarca',DO:'Repubblica Dominicana',EC:'Ecuador',EG:'Egitto',SV:'El Salvador',EE:'Estonia',FI:'Finlandia',FR:'Francia',GE:'Georgia',DE:'Germania',GR:'Grecia',HK:'Hong Kong',HU:'Ungheria',IS:'Islanda',IN:'India',ID:'Indonesia',IR:'Iran',IQ:'Iraq',IE:'Irlanda',IL:'Israele',IT:'Italia',JP:'Giappone',JO:'Giordania',KZ:'Kazakistan',KE:'Kenya',KR:'Corea del Sud',KW:'Kuwait',LV:'Lettonia',LB:'Libano',LT:'Lituania',LU:'Lussemburgo',MY:'Malesia',MT:'Malta',MX:'Messico',MD:'Moldavia',ME:'Montenegro',MA:'Marocco',NL:'Paesi Bassi',NZ:'Nuova Zelanda',NG:'Nigeria',MK:'Macedonia del Nord',NO:'Norvegia',PK:'Pakistan',PA:'Panama',PE:'Perù',PH:'Filippine',PL:'Polonia',PT:'Portogallo',PR:'Porto Rico',QA:'Qatar',RO:'Romania',RU:'Russia',SA:'Arabia Saudita',RS:'Serbia',SG:'Singapore',SK:'Slovacchia',SI:'Slovenia',ZA:'Sudafrica',ES:'Spagna',SE:'Svezia',CH:'Svizzera',TW:'Taiwan',TH:'Thailandia',TR:'Turchia',UA:'Ucraina',AE:'Emirati Arabi Uniti',GB:'Regno Unito',US:'Stati Uniti',UY:'Uruguay',VE:'Venezuela',VN:'Vietnam'};
+const langByCountry={IT:'Italiano',SM:'Italiano',VA:'Italiano',US:'Inglese',GB:'Inglese',AU:'Inglese',CA:'Inglese / Francese',NZ:'Inglese',IE:'Inglese',FR:'Francese',BE:'Francese / Olandese',CH:'Tedesco / Francese / Italiano',DE:'Tedesco',AT:'Tedesco',ES:'Spagnolo',AR:'Spagnolo',MX:'Spagnolo',CL:'Spagnolo',CO:'Spagnolo',PE:'Spagnolo',UY:'Spagnolo',PT:'Portoghese',BR:'Portoghese',NL:'Olandese',RU:'Russo',UA:'Ucraino',PL:'Polacco',TR:'Turco',GR:'Greco',JP:'Giapponese',KR:'Coreano',CN:'Cinese',TW:'Cinese',HK:'Cinese / Inglese',IN:'Hindi / Inglese',IL:'Ebraico',SA:'Arabo',EG:'Arabo',MA:'Arabo',AL:'Albanese',RO:'Rumeno',SE:'Svedese',NO:'Norvegese',DK:'Danese',FI:'Finlandese',HR:'Croato',RS:'Serbo',BG:'Bulgaro',CZ:'Ceco',SK:'Slovacco',HU:'Ungherese',ID:'Indonesiano',TH:'Thailandese',VN:'Vietnamita',PH:'Filippino / Inglese',ZA:'Inglese'};
+const genreRules=[
+ ['Sport',/sport|football|soccer|tennis|basket|nba|nfl|racing|motorsport|cricket|golf|f1\b|eurosport|dazn/i],
+ ['News',/news|cnn|bbc|sky tg|rainews|tg\b|breaking|al.?jazeera|france.?24|euronews|inform|noticias|not[ií]cias|actualit/i],
+ ['Cinema',/movie|film|cinema|cine\b|cin[eé]|horror|action|western|thriller/i],
+ ['Serie TV',/series|drama|fiction|soap|serial|telenovela/i],
+ ['Bambini',/kids|children|junior|cartoon|disney|nick|baby|junior/i],
+ ['Musica',/music|mtv|radio|hits|vevo|concert|mezzo|deluxe music/i],
+ ['Documentari',/docu|history|nature|discovery|animal|science|travel|national geographic/i],
+ ['Intrattenimento',/entertain|variety|reality|comedy|comedy|show|lifestyle|food|cooking/i]
+];
+let all=[],view='all',favorites=new Set(JSON.parse(localStorage.getItem('worldtv-favs')||'[]'));
+const $=id=>document.getElementById(id);
+function attrs(s){const o={};for(const m of s.matchAll(/([\w-]+)="([^"]*)"/g))o[m[1]]=m[2];return o}
+function classify(name,group){let s=name+' '+(group||'');for(const [g,re] of genreRules)if(re.test(s))return g;return 'Generalisti'}
+function parseM3U(txt){let out=[],pending=null;for(const line of txt.split(/\r?\n/)){let l=line.trim();if(l.startsWith('#EXTINF')){let a=attrs(l);let comma=l.indexOf(',');pending={name:(comma>=0?l.slice(comma+1).trim():a['tvg-name']||'Canale').replace(/\s*[ⓈⓉⓎⒼ]+$/g,''),logo:a['tvg-logo']||'',country:a['tvg-country']||'',group:a['group-title']||'',lang:a['tvg-language']||'',id:a['tvg-id']||''};}else if(l&&!l.startsWith('#')&&pending){pending.url=l;pending.countryName=countryNames[pending.country]||pending.group||'Internazionale';pending.genre=classify(pending.name,pending.group);pending.language=pending.lang||langByCountry[pending.country]||'Non specificata';out.push(pending);pending=null;}}return out;}
+async function load(){ $('channels').innerHTML='<div class="loading"><div class="spinner"></div>Caricamento dei canali…</div>'; $('status').textContent='Aggiornamento…';try{let r=await fetch(PLAYLIST,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let t=await r.text();all=parseM3U(t);all.sort((a,b)=>a.countryName.localeCompare(b.countryName)||a.name.localeCompare(b.name));$('status').textContent='Playlist aggiornata';populate();render();}catch(e){$('status').textContent='Errore di caricamento';$('channels').innerHTML='<div class="empty">Non riesco a leggere la playlist. Controlla la connessione e riprova.<br><br><button class="btn primary" onclick="load()">Riprova</button><br><br><small>'+e.message+'</small></div>';}}
+function fillSelect(id,values,first){let s=$(id),old=s.value;s.innerHTML='<option value="">'+first+'</option>'+values.map(v=>'<option>'+esc(v)+'</option>').join('');if(values.includes(old))s.value=old}
+function populate(){let countries=[...new Set(all.map(x=>x.countryName))].sort(),genres=[...new Set(all.map(x=>x.genre))].sort(),langs=[...new Set(all.map(x=>x.language))].sort();fillSelect('country',countries,'Tutte le nazioni');fillSelect('genre',genres,'Tutti i generi');fillSelect('language',langs,'Tutte le lingue');$('total').textContent=all.length.toLocaleString('it-IT');$('countries').textContent=countries.length;$('genres').textContent=genres.length;$('favs').textContent=favorites.size;let popular=['Italia','Stati Uniti','Regno Unito','Francia','Germania','Spagna'];$('quickchips').innerHTML=popular.filter(x=>countries.includes(x)).map(x=>`<button class="chip" data-country="${esc(x)}">${flag(x)} ${esc(x)}</button>`).join('');document.querySelectorAll('[data-country]').forEach(b=>b.onclick=()=>{$('country').value=b.dataset.country;render()});}
+function flag(n){return ({Italia:'🇮🇹','Stati Uniti':'🇺🇸','Regno Unito':'🇬🇧',Francia:'🇫🇷',Germania:'🇩🇪',Spagna:'🇪🇸'})[n]||'🌐'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let q=$('search').value.toLowerCase(),c=$('country').value,g=$('genre').value,l=$('language').value;let data=all.filter(x=>(view!=='favorites'||favorites.has(x.url))&&(!q||(x.name+' '+x.countryName+' '+x.genre+' '+x.language).toLowerCase().includes(q))&&(!c||x.countryName===c)&&(!g||x.genre===g)&&(!l||x.language===l));$('count').textContent=data.length.toLocaleString('it-IT')+' canali trovati';$('favs').textContent=favorites.size;$('channels').innerHTML=data.slice(0,600).map((x,i)=>`<article class="channel"><div class="logoarea"><span class="livepill">LIVE</span><button class="fav" title="Preferito" data-fav="${i}">${favorites.has(x.url)?'★':'☆'}</button>${x.logo?`<img loading="lazy" src="${esc(x.logo)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`:''}<span class="fallback" ${x.logo?'style="display:none"':''}>${esc(x.name.slice(0,2).toUpperCase())}</span></div><div class="channelbody"><div class="channelname" title="${esc(x.name)}">${esc(x.name)}</div><div class="meta"><span class="tag">${flag(x.countryName)} ${esc(x.countryName)}</span><span class="tag">${esc(x.genre)}</span><span class="tag">${esc(x.language)}</span></div><button class="watch" data-play="${i}">▶ Guarda ora</button></div></article>`).join('')||'<div class="empty">Nessun canale trovato. Modifica i filtri o la ricerca.</div>';document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(data[+b.dataset.play]));document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{let x=data[+b.dataset.fav];favorites.has(x.url)?favorites.delete(x.url):favorites.add(x.url);localStorage.setItem('worldtv-favs',JSON.stringify([...favorites]));render();});}
+function play(x){$('playingTitle').textContent=x.name+' · '+x.countryName;$('openStream').href=x.url;$('modal').classList.add('open');let v=$('video');v.pause();v.removeAttribute('src');if(window.hlsInstance){window.hlsInstance.destroy();window.hlsInstance=null;}if(/youtube\.com|youtu\.be|twitch\.tv/i.test(x.url)){$('playerNote').innerHTML='Questo canale usa una piattaforma esterna e potrebbe non essere riproducibile nel player. <a id="openStream" href="'+esc(x.url)+'" target="_blank" rel="noopener">Apri il canale</a>.';return;}if(x.url.includes('.m3u8')&&Hls.isSupported()){let h=new Hls();window.hlsInstance=h;h.loadSource(x.url);h.attachMedia(v);h.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)$('playerNote').textContent='Il flusso non risponde o non è incorporabile. Prova ad aprirlo in una nuova scheda.';});}else{v.src=x.url;}v.play().catch(()=>{});}
+function closePlayer(){let v=$('video');v.pause();v.removeAttribute('src');v.load();if(window.hlsInstance){window.hlsInstance.destroy();window.hlsInstance=null;}$('modal').classList.remove('open');}
+$('close').onclick=closePlayer;$('modal').onclick=e=>{if(e.target===$('modal'))closePlayer()};['search','country','genre','language'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));$('reload').onclick=load;$('explore').onclick=()=>$('channels').scrollIntoView({behavior:'smooth'});document.querySelectorAll('.navitem').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navitem').forEach(n=>n.classList.remove('active'));b.classList.add('active');view=b.dataset.view;if(view!=='italy'){} $('crumb').textContent=b.textContent.trim();$('heading').textContent=b.textContent.trim();$('subheading').textContent=view==='favorites'?'I canali che hai salvato su questo dispositivo':'Sfoglia la TV internazionale';render();});load();
+
+// WORLD TV v2 — gerarchia, continenti, modalità Italia, EPG facoltativa e refresh.
+const continentByCode={
+AF:'Africa',DZ:'Africa',AO:'Africa',BJ:'Africa',BW:'Africa',BF:'Africa',BI:'Africa',CM:'Africa',CV:'Africa',CF:'Africa',TD:'Africa',KM:'Africa',CG:'Africa',CD:'Africa',CI:'Africa',DJ:'Africa',EG:'Africa',GQ:'Africa',ER:'Africa',ET:'Africa',GA:'Africa',GM:'Africa',GH:'Africa',GN:'Africa',GW:'Africa',KE:'Africa',LS:'Africa',LR:'Africa',LY:'Africa',MG:'Africa',MW:'Africa',ML:'Africa',MR:'Africa',MU:'Africa',MA:'Africa',MZ:'Africa',NA:'Africa',NE:'Africa',NG:'Africa',RW:'Africa',ST:'Africa',SN:'Africa',SC:'Africa',SL:'Africa',SO:'Africa',ZA:'Africa',SS:'Africa',SD:'Africa',SZ:'Africa',TZ:'Africa',TG:'Africa',TN:'Africa',UG:'Africa',ZM:'Africa',ZW:'Africa',
+AS:'Oceania',AU:'Oceania',CK:'Oceania',FJ:'Oceania',PF:'Oceania',GU:'Oceania',KI:'Oceania',MH:'Oceania',FM:'Oceania',NR:'Oceania',NC:'Oceania',NZ:'Oceania',PW:'Oceania',PG:'Oceania',WS:'Oceania',SB:'Oceania',TO:'Oceania',TV:'Oceania',VU:'Oceania',
+CN:'Asia',HK:'Asia',IN:'Asia',ID:'Asia',IR:'Asia',IQ:'Asia',IL:'Asia',JP:'Asia',JO:'Asia',KZ:'Asia',KW:'Asia',KG:'Asia',LA:'Asia',LB:'Asia',MY:'Asia',MV:'Asia',MN:'Asia',MM:'Asia',NP:'Asia',KP:'Asia',KR:'Asia',OM:'Asia',PK:'Asia',PS:'Asia',PH:'Asia',QA:'Asia',SA:'Asia',SG:'Asia',LK:'Asia',SY:'Asia',TW:'Asia',TJ:'Asia',TH:'Asia',TL:'Asia',TR:'Asia',TM:'Asia',AE:'Asia',UZ:'Asia',VN:'Asia',YE:'Asia',AM:'Asia',AZ:'Asia',BH:'Asia',BD:'Asia',BT:'Asia',BN:'Asia',KH:'Asia',GE:'Asia',
+AL:'Europa',AD:'Europa',AT:'Europa',BY:'Europa',BE:'Europa',BA:'Europa',BG:'Europa',HR:'Europa',CY:'Europa',CZ:'Europa',DK:'Europa',EE:'Europa',FI:'Europa',FR:'Europa',DE:'Europa',GR:'Europa',HU:'Europa',IS:'Europa',IE:'Europa',IT:'Europa',XK:'Europa',LV:'Europa',LI:'Europa',LT:'Europa',LU:'Europa',MT:'Europa',MD:'Europa',MC:'Europa',ME:'Europa',NL:'Europa',MK:'Europa',NO:'Europa',PL:'Europa',PT:'Europa',RO:'Europa',RU:'Europa',SM:'Europa',RS:'Europa',SK:'Europa',SI:'Europa',ES:'Europa',SE:'Europa',CH:'Europa',UA:'Europa',GB:'Europa',VA:'Europa',
+AG:'Nord America',BS:'Nord America',BB:'Nord America',BZ:'Nord America',CA:'Nord America',CR:'Nord America',CU:'Nord America',DM:'Nord America',DO:'Nord America',SV:'Nord America',GD:'Nord America',GT:'Nord America',HT:'Nord America',HN:'Nord America',JM:'Nord America',MX:'Nord America',NI:'Nord America',PA:'Nord America',KN:'Nord America',LC:'Nord America',VC:'Nord America',TT:'Nord America',US:'Nord America',PR:'Nord America',
+AR:'Sud America',BO:'Sud America',BR:'Sud America',CL:'Sud America',CO:'Sud America',EC:'Sud America',GY:'Sud America',PY:'Sud America',PE:'Sud America',SR:'Sud America',UY:'Sud America',VE:'Sud America'
+};
+function getContinent(x){return continentByCode[x.country]||'Altri / non specificato';}
+const oldParseM3U=parseM3U;
+parseM3U=function(txt){let items=oldParseM3U(txt);items.forEach(x=>{x.continent=getContinent(x);});return items;};
+const oldPopulate=populate;
+populate=function(){oldPopulate();let vals=[...new Set(all.map(x=>x.continent))].sort();fillSelect('continent',vals,'Tutti i continenti');};
+const oldRender=render;
+render=function(){
+ let q=$('search').value.toLowerCase(),co=$('continent')?.value||'',c=$('country').value,g=$('genre').value,l=$('language').value;
+ let data=all.filter(x=>(view!=='favorites'||favorites.has(x.url))&&(view!=='italy'||x.countryName==='Italia'||x.country==='IT')&&(!co||x.continent===co)&&(!q||(x.name+' '+x.countryName+' '+x.genre+' '+x.language).toLowerCase().includes(q))&&(!c||x.countryName===c)&&(!g||x.genre===g)&&(!l||x.language===l));
+ $('count').textContent=data.length.toLocaleString('it-IT')+' canali trovati'+(data.length>600?' · visualizzati i primi 600':'');
+ $('favs').textContent=favorites.size;
+ $('hCountry').textContent=c||'Tutte le nazioni';$('hGenre').textContent=g||'Tutti i generi';$('hLanguage').textContent=l||'Tutte le lingue';
+ $('channels').innerHTML=data.slice(0,600).map((x,i)=>`<article class="channel"><div class="logoarea"><span class="livepill">LIVE</span><button class="fav" title="Preferito" data-fav="${i}">${favorites.has(x.url)?'★':'☆'}</button>${x.logo?`<img loading="lazy" src="${esc(x.logo)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`:''}<span class="fallback" ${x.logo?'style="display:none"':''}>${esc(x.name.slice(0,2).toUpperCase())}</span></div><div class="channelbody"><div class="channelname" title="${esc(x.name)}">${esc(x.name)}</div><div class="meta"><span class="tag">${flag(x.countryName)} ${esc(x.countryName)}</span><span class="tag">${esc(x.genre)}</span><span class="tag">${esc(x.language)}</span></div><button class="watch" data-play="${i}">▶ Guarda ora</button></div></article>`).join('')||'<div class="empty">Nessun canale trovato. Modifica i filtri o la ricerca.</div>';
+ document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(data[+b.dataset.play]));
+ document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{let x=data[+b.dataset.fav];favorites.has(x.url)?favorites.delete(x.url):favorites.add(x.url);localStorage.setItem('worldtv-favs',JSON.stringify([...favorites]));render();});
+};
+$('continent').addEventListener('change',render);
+$('epg').onclick=()=>{let current=localStorage.getItem('worldtv-epg')||'';let url=prompt('Inserisci l’URL di una guida TV XMLTV (EPG). La playlist IPTV non include necessariamente la programmazione.',current);if(url===null)return;url=url.trim();if(!url){alert('Nessun indirizzo EPG impostato.');return;}localStorage.setItem('worldtv-epg',url);alert('Indirizzo EPG salvato. Per visualizzare la guida è necessario che il server EPG consenta l’accesso dal browser (CORS) e che il formato sia XMLTV.');};
+$('pip').onclick=async()=>{let v=$('video');try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else if(v.requestPictureInPicture)await v.requestPictureInPicture();else alert('Mini-player non supportato da questo browser.');}catch(e){alert('Mini-player non disponibile per questo flusso.');}};
+$('fullscreen').onclick=async()=>{let box=document.querySelector('.videoarea');try{if(document.fullscreenElement)await document.exitFullscreen();else await box.requestFullscreen();}catch(e){alert('Schermo intero non disponibile.');}};
+const originalLoad=load;
+load=async function(){await originalLoad();if(all.length){$('refreshInfo').textContent='Aggiornamento automatico ogni 6 ore · prossimo controllo programmato';}};
+setInterval(()=>{if(document.visibilityState==='visible')load();},6*60*60*1000);
+
+
+// WORLD TV 2.2 — modulo WORLD CINEMA separato dalla TV live.
+const MOVIE_FEEDS = [
+ {name:'Nexonic · Film VOD',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/movies.m3u',kind:'movies',collection:'feature',fallbackGenre:'Cinema'},
+ {name:'Nexonic · Open Media Films',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/media/films.m3u',kind:'movies',collection:'feature',fallbackGenre:'Film indipendenti'},
+ {name:'Nexonic · Cinema muto',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/media/silent.m3u',kind:'movies',collection:'silent',fallbackGenre:'Cinema muto'},
+ {name:'Nexonic · Documentari',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/media/documentary.m3u',kind:'movies',collection:'documentary',fallbackGenre:'Documentari'},
+ {name:'IPTV Nexus · Film liberi',url:'https://dearbulut.github.io/iptv/playlists/vod/movies.m3u',kind:'movies',collection:'feature',fallbackGenre:'Classici'},
+ {name:'Legal Free IPTV · Movies',url:'https://biskyt.github.io/legalFreeIPTVplaylist/movies.m3u',kind:'movies',collection:'feature',fallbackGenre:'Classici'},
+ {name:'OnlineM3U · Public Domain',url:'https://raw.githubusercontent.com/onlinem3u/publicdomainm3u/main/movies.m3u',kind:'movies',collection:'feature',fallbackGenre:'Classici'}
+];
+let movieItems=[], movieLoaded=false, movieSourceStates=[];
+let seriesItems=[], seriesLoaded=false, seriesSourceStates=[];
+const liveSections=['.hero','.stats','.main > .sectionhead','.main > .filters','#quickchips','#hierarchy','.main > .resultsline','#channels'];
+function setMainMode(mode){
+ const cinema=mode==='cinema', series=mode==='series';
+ liveSections.forEach(sel=>document.querySelectorAll(sel).forEach(el=>el.style.display=cinema?'none':''));
+ $('cinemaSection').hidden=!cinema;
+ $('seriesSection').hidden=!series;
+ $('crumb').textContent=cinema?'World Cinema':(document.querySelector('.navitem.active')?.textContent.trim()||'Tutti i canali');
+ if(cinema){$('heading').textContent='World Cinema';$('subheading').textContent='Film, documentari e cinema muto';if(!movieLoaded)loadMovies();}
+ if(series){$('heading').textContent='World Series';$('subheading').textContent='Serie classiche e cataloghi ufficiali';if(!seriesLoaded)loadSeries();}
+}
+document.querySelectorAll('.navitem').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.navitem').forEach(n=>n.classList.remove('active'));
+ b.classList.add('active');view=b.dataset.view;
+ if(view==='cinema'){setMainMode('cinema');return;}
+ if(view==='series'){setMainMode('series');return;}
+ setMainMode('live');
+ $('heading').textContent=b.textContent.trim();
+ $('subheading').textContent=view==='favorites'?'I canali che hai salvato su questo dispositivo':view==='italy'?'Emittenti italiane':'Sfoglia la TV internazionale';
+ render();
+});
+function parseVodM3U(text,source){
+ const rows=[];let pending=null;
+ for(const raw of text.split(/\r?\n/)){
+  const line=raw.trim();
+  if(line.startsWith('#EXTINF')){
+   const a=attrs(line);const comma=line.indexOf(',');
+   const title=(comma>=0?line.slice(comma+1).trim():(a['tvg-name']||'Film')).replace(/\s+/g,' ');
+   const type=(a.type||a['tvg-type']||'').toLowerCase();
+   const group=a['group-title']||a.group||'';
+   pending={name:title,logo:a['tvg-logo']||a.logo||'',group,lang:a['tvg-language']||a.language||'',country:a['tvg-country']||a.country||'',year:a.year||'',id:a['tvg-id']||'',type,tmdb:a['tmdb-id']||'',imdb:a['imdb-id']||'',license:a.license||a.licence||'',author:a.author||'',isMovie:source.kind==='movies'&&!['series','episode','playlist'].includes(type),collection:source.collection};
+  }else if(line&&!line.startsWith('#')&&pending){
+   pending.url=line;pending.source=source.name;
+   const validUrl=/^https?:\/\//i.test(line);
+   const nestedPlaylist=/\.(m3u8?|m3u)(?:$|[?#])/i.test(line);
+   if(pending.isMovie&&validUrl&&!nestedPlaylist){
+    pending.genre=pending.group.replace(/^(movies?|films?)(:\s*)?/i,'').trim()||source.fallbackGenre||'Cinema';
+    pending.language=pending.lang||'Non specificata';
+    const yr=(pending.name.match(/\b(18|19|20)\d{2}\b/)||[])[0];
+    if(!pending.year&&yr)pending.year=yr;
+    pending.year=String(pending.year||'').match(/^(18|19|20)\d{2}$/)?.[0]||'';
+    rows.push(pending);
+   }
+   pending=null;
+  }
+ }
+ return rows;
+}
+function parseSeriesM3U(text,source){
+ const rows=[];let pending=null;
+ for(const raw of text.split(/\r?\n/)){
+  const line=raw.trim();
+  if(line.startsWith('#EXTINF')){
+   const a=attrs(line);const comma=line.indexOf(',');
+   const title=(comma>=0?line.slice(comma+1).trim():(a['tvg-name']||'Serie')).replace(/\s+/g,' ');
+   const type=(a.type||a['tvg-type']||'').toLowerCase();
+   pending={name:title,logo:a['tvg-logo']||a.logo||'',group:a['group-title']||a.group||'',lang:a['tvg-language']||a.language||'',country:a['tvg-country']||a.country||'',year:a.year||'',type,license:a.license||a.licence||'',author:a.author||'',isSeries:true};
+  }else if(line&&!line.startsWith('#')&&pending){
+   pending.url=line;pending.source=source.name;
+   const validUrl=/^https?:\/\//i.test(line);const nestedPlaylist=/\.(m3u8?|m3u)(?:$|[?#])/i.test(line);
+   if(validUrl&&!nestedPlaylist&&!['movie','film'].includes(pending.type)){
+    const yr=(pending.name.match(/\b(18|19|20)\d{2}\b/)||[])[0];
+    if(!pending.year&&yr)pending.year=yr;
+    pending.year=String(pending.year||'').match(/^(18|19|20)\d{2}$/)?.[0]||'';
+    pending.language=pending.lang||'Non specificata';
+    rows.push(pending);
+   }
+   pending=null;
+  }
+ }
+ return rows;
+}
+const SERIES_FEEDS=[
+ {name:'Nexonic · Serie VOD',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/series.m3u'},
+ {name:'OnlineM3U · Public Domain Series',url:'https://raw.githubusercontent.com/onlinem3u/publicdomainm3u/main/series.m3u'}
+];
+function seriesFavorites(){try{return JSON.parse(localStorage.getItem('worldSeriesFavorites')||'[]')}catch(e){return []}}
+function isSeriesFavorite(s){return seriesFavorites().includes((s.name+'|'+s.year).toLowerCase())}
+async function loadSeries(){
+ $('seriesStatus').textContent='Connessione ai cataloghi…';$('seriesGrid').innerHTML='<div class="loading"><div class="spinner"></div>Caricamento delle playlist…</div>';seriesSourceStates=[];
+ const results=await Promise.all(SERIES_FEEDS.map(async src=>{try{const res=await fetch(src.url,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const body=await res.text();if(!body.trim().startsWith('#EXTM3U'))throw Error('Formato M3U non riconosciuto');const parsed=parseSeriesM3U(body,src);seriesSourceStates.push({name:src.name,count:parsed.length,ok:true});return parsed;}catch(err){seriesSourceStates.push({name:src.name,count:0,ok:false,error:err.message});return [];}}));
+ const seen=new Set();seriesItems=[];for(const s of results.flat()){const key=(s.name+' '+s.year).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');if(key&&!seen.has(key)){seen.add(key);seriesItems.push(s)}}
+ seriesLoaded=true;const loaded=seriesSourceStates.filter(s=>s.ok).length;$('seriesStatus').textContent=seriesItems.length.toLocaleString('it-IT')+' contenuti · '+loaded+'/'+SERIES_FEEDS.length+' sorgenti raggiunte';
+ $('seriesSources').innerHTML=seriesSourceStates.map(s=>`<span class="source-pill ${s.ok?'ok':'bad'}">${s.ok?'✓':'!'} ${esc(s.name)} · ${s.ok?s.count.toLocaleString('it-IT')+' titoli':esc(s.error||'non raggiungibile / CORS')}</span>`).join('');
+ const langs=[...new Set(seriesItems.map(s=>s.language).filter(Boolean))].sort();const years=[...new Set(seriesItems.map(s=>s.year).filter(Boolean))].sort((a,b)=>b-a);fillSelect('seriesLanguage',langs,'Tutte le lingue');fillSelect('seriesYear',years,'Tutti gli anni');renderSeries();if(!seriesItems.length)$('seriesStatus').textContent='Nessun catalogo leggibile: verifica CORS o connessione';
+}
+function renderSeries(){
+ const q=$('seriesSearch').value.trim().toLowerCase(),l=$('seriesLanguage').value,y=$('seriesYear').value,sort=$('seriesSort').value,fav=$('seriesOnlyFav').value;
+ let data=seriesItems.filter(s=>(!q||(s.name+' '+s.language+' '+s.year+' '+s.country+' '+s.author).toLowerCase().includes(q))&&(!l||s.language===l)&&(!y||s.year===y)&&(!fav||isSeriesFavorite(s)));
+ data.sort((a,b)=>sort==='az'?a.name.localeCompare(b.name):sort==='old'?(Number(a.year||9999)-Number(b.year||9999)):Number(b.year||0)-Number(a.year||0));
+ $('seriesCount').textContent=data.length.toLocaleString('it-IT')+' serie disponibili';
+ $('seriesGrid').innerHTML=data.slice(0,400).map((s,i)=>`<article class="movie-card"><div class="poster">${s.logo?`<img loading="lazy" src="${esc(s.logo)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`:''}<span class="poster-fallback" ${s.logo?'style="display:none"':''}>📺</span><span class="livepill" style="background:#386b79">SERIE</span></div><div class="movie-info"><div class="movie-title" title="${esc(s.name)}">${esc(s.name)}</div><div class="movie-meta"><span class="tag">${esc(s.year||'Anno n.d.')}</span><span class="tag">${esc(s.language||'Lingua n.d.')}</span></div><div class="movie-actions"><button class="movie-details-btn" data-series-fav="${i}">${isSeriesFavorite(s)?'★ Salvata':'☆ Preferito'}</button><button class="movie-play" data-series-play="${i}">▶ Guarda</button></div></div></article>`).join('')||'<div class="cinema-empty">Nessuna serie corrisponde ai filtri.<br>Prova a cambiare ricerca o selezioni.</div>';
+ document.querySelectorAll('[data-series-play]').forEach(b=>b.onclick=()=>playSeries(data[+b.dataset.seriesPlay]));document.querySelectorAll('[data-series-fav]').forEach(b=>b.onclick=()=>{const s=data[+b.dataset.seriesFav],key=(s.name+'|'+s.year).toLowerCase();let f=seriesFavorites();f=f.includes(key)?f.filter(x=>x!==key):[...f,key];localStorage.setItem('worldSeriesFavorites',JSON.stringify(f));renderSeries()});
+}
+function playSeries(s){$('playingTitle').textContent=s.name+(s.year?' · '+s.year:'');$('openStream').href=s.url;$('playerNote').innerHTML='Riproduzione dal collegamento originale. Se non parte, prova ad aprire la sorgente originale: <a id="openStream" href="'+esc(s.url)+'" target="_blank" rel="noopener">Apri nella sorgente originale</a>.';$('modal').classList.add('open');const v=$('video');v.pause();v.removeAttribute('src');v.load();if(window.hlsInstance){window.hlsInstance.destroy();window.hlsInstance=null;}if(/\.m3u8(?:$|\?)/i.test(s.url)&&window.Hls&&Hls.isSupported()){const h=new Hls();window.hlsInstance=h;h.loadSource(s.url);h.attachMedia(v);}else v.src=s.url;v.play().catch(()=>{});}
+$('reloadSeries').onclick=()=>{seriesLoaded=false;loadSeries()};['seriesSearch','seriesLanguage','seriesYear','seriesSort','seriesOnlyFav'].forEach(id=>$(id).addEventListener(id==='seriesSearch'?'input':'change',renderSeries));
+
+function dedupeMovies(items){
+ const seen=new Set(),out=[];
+ for(const m of items){
+  const key=(m.name+' '+m.year).toLocaleLowerCase('it').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+  if(!key||seen.has(key))continue;seen.add(key);out.push(m);
+ }
+ return out;
+}
+async function loadMovies(){
+ $('movieStatus').textContent='Connessione ai cataloghi…';
+ $('moviesGrid').innerHTML='<div class="loading"><div class="spinner"></div>Caricamento delle playlist VOD…</div>';
+ movieSourceStates=[];
+ const results=await Promise.all(MOVIE_FEEDS.map(async src=>{
+  try{
+   const res=await fetch(src.url,{cache:'no-store'});
+   if(!res.ok)throw Error('HTTP '+res.status);
+   const body=await res.text();
+   if(!body.trim().startsWith('#EXTM3U'))throw Error('Formato M3U non riconosciuto');
+   const parsed=parseVodM3U(body,src);
+   movieSourceStates.push({name:src.name,count:parsed.length,ok:true});
+   return parsed;
+  }catch(err){
+   movieSourceStates.push({name:src.name,count:0,ok:false,error:err.message});
+   return [];
+  }
+ }));
+ movieItems=dedupeMovies(results.flat());
+ movieLoaded=true;
+ const loaded=movieSourceStates.filter(s=>s.ok).length;
+ $('movieStatus').textContent=movieItems.length.toLocaleString('it-IT')+' contenuti · '+loaded+'/'+MOVIE_FEEDS.length+' sorgenti raggiunte';
+ $('movieSources').innerHTML=movieSourceStates.map(s=>`<span class="source-pill ${s.ok?'ok':'bad'}">${s.ok?'✓':'!'} ${esc(s.name)} · ${s.ok?s.count.toLocaleString('it-IT')+' titoli':esc(s.error||'non raggiungibile / CORS')}</span>`).join('');
+ const genres=[...new Set(movieItems.map(x=>x.genre).filter(Boolean))].sort();
+ const langs=[...new Set(movieItems.map(x=>x.language).filter(Boolean))].sort();
+ const years=[...new Set(movieItems.map(x=>x.year).filter(Boolean))].sort((a,b)=>b-a);
+ fillSelect('movieGenre',genres,'Tutti i generi');fillSelect('movieLanguage',langs,'Tutte le lingue');fillSelect('movieYear',years,'Tutti gli anni');
+ renderMovies();
+ if(!movieItems.length)$('movieStatus').textContent='Nessun catalogo leggibile: verifica CORS o connessione';
+}
+function movieCard(m,idx){return `<article class="movie-card"><div class="poster">${m.logo?`<img loading="lazy" src="${esc(m.logo)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`:''}<span class="poster-fallback" ${m.logo?'style="display:none"':''}>🎬</span><span class="livepill" style="background:#7552a7">${m.collection==='silent'?'MUTO':m.collection==='documentary'?'DOC':'FILM'}</span></div><div class="movie-info"><div class="movie-title" title="${esc(m.name)}">${esc(m.name)}</div><div class="movie-meta"><span class="tag">${esc(m.year||'Anno n.d.')}</span><span class="tag">${esc(m.genre||'Cinema')}</span></div><div class="movie-actions"><button class="movie-details-btn" data-detail="${idx}">ⓘ Dettagli</button><button class="movie-play" data-movie="${idx}">▶ Guarda</button></div></div></article>`}
+function bindMovieButtons(data){document.querySelectorAll('[data-movie]').forEach(btn=>btn.onclick=()=>playMovie(data[+btn.dataset.movie]));document.querySelectorAll('[data-detail]').forEach(btn=>btn.onclick=()=>showMovieDetail(data[+btn.dataset.detail]));}
+function renderMovies(){
+ const q=$('movieSearch').value.trim().toLowerCase(),g=$('movieGenre').value,l=$('movieLanguage').value,y=$('movieYear').value,c=$('movieCollection').value,sort=$('movieSort')?.value||'recent',onlyFav=$('movieOnlyFav')?.value||'';
+ let data=movieItems.filter(m=>(!q||(m.name+' '+m.genre+' '+m.language+' '+m.year+' '+m.country+' '+m.author).toLowerCase().includes(q))&&(!g||m.genre===g)&&(!l||m.language===l)&&(!y||m.year===y)&&(!c||m.collection===c)&&(!onlyFav||isMovieFavorite(m)));
+ data.sort((a,b)=>sort==='az'?a.name.localeCompare(b.name):sort==='old'?(Number(a.year||9999)-Number(b.year||9999)):Number(b.year||0)-Number(a.year||0));
+ $('movieCount').textContent=data.length.toLocaleString('it-IT')+' contenuti disponibili'+(data.length>500?' · visualizzati i primi 500':'');
+ const recent=data.filter(m=>m.year).slice(0,1)[0];
+ if(recent){$('featureTitle').textContent=recent.name;$('featureMeta').textContent=[recent.year,recent.genre,recent.language].filter(Boolean).join(' · ')+' · '+recent.source;$('featureWatch').onclick=()=>playMovie(recent);$('featureArt').innerHTML=recent.logo?`<img src="${esc(recent.logo)}" alt="" style="max-height:210px;max-width:100%;object-fit:contain;border-radius:12px">`:'🎬';}
+ else{$('featureTitle').textContent='Il catalogo prende vita';$('featureMeta').textContent='Le informazioni su anno e locandina dipendono dai metadati pubblicati dalle sorgenti.';$('featureWatch').onclick=null;$('featureArt').textContent='🎬';}
+ const shelves=[];const latest=data.filter(m=>m.year).slice(0,18);if(latest.length)shelves.push(['Anni più recenti',latest]);
+ const genres=[...new Set(data.map(m=>m.genre).filter(Boolean))].slice(0,8);for(const genre of genres){const group=data.filter(m=>m.genre===genre).slice(0,16);if(group.length>1)shelves.push([genre,group]);}
+ $('movieShelves').innerHTML=shelves.map(([name,items],s)=>`<section class="movie-shelf"><div class="movie-shelf-head"><h3>${esc(name)}</h3><span>${items.length} titoli</span></div><div class="movie-row">${items.map(m=>movieCard(m,data.indexOf(m))).join('')}</div></section>`).join('')||'<div class="cinema-empty">Nessun contenuto corrisponde ai filtri.<br>Prova a cambiare ricerca o selezioni.</div>';
+ $('moviesGrid').innerHTML=data.slice(0,500).map(m=>movieCard(m,data.indexOf(m))).join('');bindMovieButtons(data);
+}
+function playMovie(m){
+ $('playingTitle').textContent=m.name+(m.year?' · '+m.year:'');
+ $('openStream').href=m.url;
+ $('playerNote').innerHTML='Riproduzione dal collegamento originale. Se il contenuto non parte, può dipendere dal formato, dal server o dalle regole di incorporamento. <a id="openStream" href="'+esc(m.url)+'" target="_blank" rel="noopener">Apri nella sorgente originale</a>.';
+ $('modal').classList.add('open');
+ const v=$('video');v.pause();v.removeAttribute('src');v.load();
+ if(window.hlsInstance){window.hlsInstance.destroy();window.hlsInstance=null;}
+ if(/\.m3u8(?:$|\?)/i.test(m.url)&&window.Hls&&Hls.isSupported()){const h=new Hls();window.hlsInstance=h;h.loadSource(m.url);h.attachMedia(v);h.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)$('playerNote').textContent='Il flusso non è riproducibile nel browser. Usa il collegamento alla sorgente originale.';});}
+ else v.src=m.url;
+ v.play().catch(()=>{});
+}
+
+let activeDetailMovie=null;
+function movieFavorites(){try{return JSON.parse(localStorage.getItem('worldCinemaFavorites')||'[]')}catch(e){return []}}
+function isMovieFavorite(m){return movieFavorites().includes((m.name+'|'+m.year).toLowerCase())}
+function showMovieDetail(m){
+ activeDetailMovie=m;
+ $('detailTitle').textContent=m.name;
+ $('detailPoster').innerHTML=m.logo?`<img src="${esc(m.logo)}" alt="${esc(m.name)}" onerror="this.parentNode.textContent='🎬'">`:'🎬';
+ const tags=[m.year||'Anno non indicato',m.genre||'Cinema',m.language||'Lingua non indicata',m.country||'Paese non indicato',m.collection==='silent'?'Cinema muto':m.collection==='documentary'?'Documentario':'Film'];
+ $('detailTags').innerHTML=tags.map(x=>`<span>${esc(x)}</span>`).join('');
+ $('detailDescription').textContent=m.description||'La playlist non fornisce una sinossi o una scheda editoriale per questo titolo. Il collegamento apre il contenuto presso la sorgente originale.';
+ $('detailSource').textContent='Fonte: '+m.source+(m.license?' · Licenza dichiarata: '+m.license:' · Licenza da verificare')+' · La disponibilità dipende dal server che ospita il contenuto.';
+ $('detailFav').textContent=isMovieFavorite(m)?'★ Rimuovi dai preferiti':'☆ Aggiungi ai preferiti';
+ $('movieDetail').classList.add('open');
+}
+$('closeMovieDetail').onclick=()=>$('movieDetail').classList.remove('open');
+$('movieDetail').addEventListener('click',e=>{if(e.target.id==='movieDetail')$('movieDetail').classList.remove('open')});
+$('detailWatch').onclick=()=>{if(activeDetailMovie){$('movieDetail').classList.remove('open');playMovie(activeDetailMovie)}};
+$('detailFav').onclick=()=>{
+ if(!activeDetailMovie)return;
+ const key=(activeDetailMovie.name+'|'+activeDetailMovie.year).toLowerCase();
+ let fav=movieFavorites();
+ fav=fav.includes(key)?fav.filter(x=>x!==key):[...fav,key];
+ localStorage.setItem('worldCinemaFavorites',JSON.stringify(fav));
+ $('detailFav').textContent=fav.includes(key)?'★ Rimuovi dai preferiti':'☆ Aggiungi ai preferiti';
+};
+
+$('reloadMovies').onclick=()=>{movieLoaded=false;loadMovies();};
+['movieSearch','movieGenre','movieLanguage','movieYear','movieCollection','movieSort','movieOnlyFav'].forEach(id=>$(id).addEventListener(id==='movieSearch'?'input':'change',renderMovies));
+
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body></html>
